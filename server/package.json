@@ -38,8 +38,7 @@
     "react-sortablejs": "^6.1.4",
     "react-spinners": "^0.13.8",
     "react-toastify": "^11.0.5",
-    "sortablejs": "^1.15.2",
-    "yarn": "^1.22.22"
+    "sortablejs": "^1.15.2"
   },
   "description": "This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).",
   "main": "index.js",
