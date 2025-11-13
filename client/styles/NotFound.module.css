@@ -1,0 +1,196 @@
+/* Base styles */
+.nfMain {
+  position: relative;
+  top: 0;
+  font-family: "Montserrat", sans-serif;
+  color: #1f2937;
+  background-color: #0F0715 !important;
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Image section */
+.nfContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.nfImageWrapper {
+  width: 75%;
+  max-width: 500px;
+  min-width: 280px;
+  margin: 30px 0;
+}
+
+.nfImage {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Text section */
+.nfText {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+.nfTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #fff;
+  text-shadow: 0 0.3px 0.5px #ccc,
+    0 0.2px 0 #c9c9c9,
+    0 0.2px 0 #bbb,
+    0 0px 0 #b9b9b9,
+    0 0px 0 #aaa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.nfDescription {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #374151;
+  margin: 0 auto;
+}
+
+/* Button section */
+.nfButtonWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.nfButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 250px;
+  max-width: 80%;
+  padding: 12px 0;
+
+  border: 2px solid #1f2937;
+  border-radius: 10px;
+  background-color: #1f2937;
+  color: #f9fafb;
+
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.nfButton:hover {
+  background-color: #f9fafb;
+  color: #1f2937;
+  border-color: #1f2937;
+  transform: translateY(-2px);
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  .nfMain {
+    background-color: #111827;
+    color: #f9fafb;
+  }
+
+  .nfDescription {
+    color: #e5e7eb;
+  }
+
+  .nfButton {
+    background-color: #f9fafb;
+    color: #111827;
+    border-color: #f9fafb;
+  }
+
+  .nfButton:hover {
+    background-color: #111827;
+    color: #f9fafb;
+    border-color: #f9fafb;
+  }
+}
+
+/* Tablet (768–1024px) */
+@media (max-width: 1024px) {
+  .nfImageWrapper {
+    width: 60%;
+  }
+
+  .nfTitle {
+    font-size: 1.7rem;
+  }
+
+  .nfDescription {
+    font-size: 1rem;
+  }
+
+  .nfButton {
+    width: 220px;
+  }
+}
+
+/* Mobile (up to 767px) */
+@media (max-width: 767px) {
+  .nfMain {
+    padding: 30px 15px;
+  }
+
+  .nfImageWrapper {
+    width: 90%;
+  }
+
+  .nfTitle {
+    font-size: 1.4rem;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nfDescription {
+    font-size: 0.95rem;
+  }
+
+  .nfButton {
+    width: 80%;
+    padding: 10px 0;
+    font-size: 0.95rem;
+  }
+}
+
+/* Very small devices (<= 400px) */
+@media (max-width: 400px) {
+  .nfTitle {
+    font-size: 1.2rem;
+  }
+
+  .nfDescription {
+    font-size: 0.9rem;
+  }
+
+  .nfButton {
+    text-align: center;
+    white-space: no-wrap;
+    width: 90%;
+    font-size: 0.9rem;
+    padding: 9px 0;
+  }
+}

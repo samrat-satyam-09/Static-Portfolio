@@ -1,0 +1,172 @@
+import Dataloading from "@/components/Dataloading";
+import useFetchData from "@/hooks/useFetchData";
+import { Delete, EditSquare } from "@mui/icons-material";
+import Link from "next/link";
+import { useState } from "react";
+
+export default function Blogs() {
+	// pagination
+	const [currentPage, setCurrentPage] = useState(1);
+	const [perPage] = useState(10);
+
+	// search blogs
+	const [searchQuery, setSearchQuery] = useState("");
+
+	// fetch blog data
+	const { alldata, loading } = useFetchData("/api/blogs");
+
+	// function to handle page change
+	const paginate = (pageNumber) => {
+		setCurrentPage(pageNumber);
+	};
+
+	// Total number of blogs
+	const allblog = alldata.length;
+
+	// filter all data based on search query
+	const filteredBlogs =
+		searchQuery.trim() === ""
+			? alldata
+			: alldata.filter((blog) =>
+				blog.title.toLowerCase().includes(searchQuery.toLowerCase())
+			);
+
+	// calculate index of the first blog displayed on the current page
+	const indexOfFirstBlog = (currentPage - 1) * perPage;
+	const indexOfLastBlog = currentPage * perPage;
+
+	// get the current page's blogs
+	const currentBlogs = filteredBlogs.slice(indexOfFirstBlog, indexOfLastBlog);
+
+	const publishedblogs = currentBlogs.filter((ab) => ab.status === "publish");
+
+	const pageNumbers = [];
+
+	for (let i = 1; i <= Math.ceil(allblog / perPage); i++) {
+		pageNumbers.push(i);
+	}
+
+	return (
+		<>
+			<div className="blogpage">
+				<div className="titledashboard flex flex-sb">
+					<div>
+						<h2>
+							All Published <span>Blogs</span>
+						</h2>
+						<h3>ADMIN PANEL</h3>
+					</div>
+					<div className="breadcrumb">
+						<img src="/img/blog.png" width={60} />
+					</div>
+				</div>
+				<div className="blogstable">
+					<div className="flex mb-1 gap-2">
+						<h2>Search Blogs:</h2>
+						<input
+							value={searchQuery}
+							onChange={(e) => setSearchQuery(e.target.value)}
+							type="text"
+							placeholder="Search by title..."
+						/>
+					</div>
+					<table className="table table-styling">
+						<thead>
+							<tr>
+								<th>S-No</th>
+								<th>Image</th>
+								<th>Title</th>
+								<th>Edit/Delete</th>
+							</tr>
+						</thead>
+						<tbody>
+							{loading ? (
+								<>
+									<tr>
+										<td>
+											<Dataloading />
+										</td>
+									</tr>
+								</>
+							) : (
+								<>
+									{publishedblogs.length === 0 ? (
+										<tr>
+											<td colSpan="4" className="text-center">
+												No published blogs found!.
+											</td>
+										</tr>
+									) : (
+										publishedblogs.map((blog, index) => {
+											const firstImage =
+												blog.images?.[0] &&
+												(typeof blog.images[0] === "string"
+													? blog.images[0]
+													: blog.images[0]?.url);
+
+											return (
+												<tr key={blog._id}>
+													<td>{indexOfFirstBlog + index + 1}</td>
+
+													<td>
+														{firstImage ? (
+															<img
+																width={180}
+																src={firstImage}
+																alt={blog.title}
+																style={{
+																	objectFit: "cover",
+																	borderRadius: "5px",
+																}}
+															/>
+														) : (
+															<span>No Image</span>
+														)}
+													</td>
+
+													<td>
+														<h3 className="flex flex-center">{blog.title}</h3>
+													</td>
+
+													<td>
+														<div className="flex gap-2 flex-center">
+															{/* Edit blog */}
+															<Link href={`/admin/blogs/edit/${blog._id}`}>
+																<button title="Edit Blog">
+																	<EditSquare />
+																</button>
+															</Link>
+
+															{/* Delete blog */}
+															<Link href={`/admin/blogs/delete/${blog._id}`}>
+																<button title="Delete Blog">
+																	<Delete />
+																</button>
+															</Link>
+														</div>
+													</td>
+												</tr>
+											);
+										})
+									)}
+								</>
+							)}
+						</tbody>
+					</table>
+					{/* for pagination */}
+					{publishedblogs.length === 0 ? ("") : (
+						<div className="blogpagination">
+							<button onClick={() => paginate(currentPage - 1)} disabled={currentPage === 1}>Previous</button>
+							{pageNumbers.slice(Math.max(currentPage - 3, 0), Math.min(currentPage + 2, pageNumbers.length)).map(number => (
+								<button className={`${currentPage === number ? 'active' : ''}`} key={number} onClick={() => paginate(number)}>
+									{number}
+								</button>
+							))}
+							<button onClick={()=> paginate(currentPage + 1)} disabled={currentBlogs.length < perPage}>Next</button>
+						</div>
+					)}
+				</div>
+			</div>
+		</>
+	);
+}
