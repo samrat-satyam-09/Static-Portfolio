@@ -658,6 +658,7 @@ header.sticky {
 .hero_title {
     font-size: 72px;
     background: linear-gradient(to right, var(--main-site-color) 0%, #fff 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 15px;
@@ -666,6 +667,7 @@ header.sticky {
 
 .dark .hero_title {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -936,6 +938,7 @@ header.sticky {
 .services_titles h2 {
     font-size: 45px;
     background: linear-gradient(to right, var(--main-site-color) 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-flex;
@@ -945,6 +948,7 @@ header.sticky {
 
 .dark .services_titles h2 {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -1203,6 +1207,7 @@ header.sticky {
 .project_titles h2 {
     font-size: 45px;
     background: linear-gradient(to right, var(--main-site-color) 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-flex;
@@ -1212,6 +1217,7 @@ header.sticky {
 
 .dark .project_titles h2 {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -1424,12 +1430,14 @@ header.sticky {
 .experience_title h2 {
     font-size: 45px;
     background: linear-gradient(to right, var(--main-site-color) 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .dark .experience_title h2 {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -1550,6 +1558,7 @@ header.sticky {
 .myskills_title h2 {
     font-size: 45px;
     background: linear-gradient(to right, var(--main-site-color) 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -1557,6 +1566,7 @@ header.sticky {
 .dark .myskills_title h2 {
     font-size: 45px;
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -1832,12 +1842,14 @@ header.sticky {
 
 .toptitle h1 span {
     background: linear-gradient(to right, var(--main-site-color) 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .dark .toptitle h1 span {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -2137,6 +2149,7 @@ header.sticky {
 
 .fpostinfo h2 a {
     padding: 0.5rem;
+    box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 }
 
@@ -2274,6 +2287,7 @@ header.sticky {
     line-height: 1.625;
     font-size: 1rem;
     -webkit-box-orient: vertical;
+    line-clamp: 3;
     -webkit-line-clamp: 3;
     display: -webkit-box;
     overflow: hidden;
@@ -2567,6 +2581,7 @@ header.sticky {
 
     .sbsfinfo p {
         font-size: 13px;
+        line-clamp: 3;
         -webkit-line-clamp: 3;
     }
 }
@@ -2588,6 +2603,7 @@ header.sticky {
 
     .sbsfinfo p {
         font-size: 12px;
+        line-clamp: 4;
         -webkit-line-clamp: 4;
     }
 }
@@ -2684,12 +2700,14 @@ header.sticky {
     font-weight: 600;
     margin-bottom: 3rem;
     background: linear-gradient(to right, #8750f7 0%, #dddddd 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .dark .lefttitlesec h1 {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -2904,12 +2922,14 @@ header.sticky {
 .topservices h2 {
     font-size: 55px;
     background: linear-gradient(to right, var(--main-site-color) 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .dark .topservices h2 {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -3048,6 +3068,7 @@ header.sticky {
 .pricingtitles h2 {
     font-size: 40px;
     background: linear-gradient(to right, #8750f7 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -3055,6 +3076,7 @@ header.sticky {
 .dark .pricingtitles h2 {
     font-size: 40px;
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -3196,12 +3218,14 @@ header.sticky {
 .shoppagetoptitle h2 {
     font-size: 55px;
     background: linear-gradient(to right, #8750f7 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .dark .shoppagetoptitle h2 {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -3369,6 +3393,7 @@ header.sticky {
 
 .leftcontp h2:nth-child(2) {
     background: linear-gradient(to right, var(--main-site-color) 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 2.5rem;
@@ -3376,6 +3401,7 @@ header.sticky {
 
 .dark .leftcontp h2:nth-child(2) {
     background: linear-gradient(to right, var(--main-site-color) 0%, var(--dark-site-secondary) 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -3638,7 +3664,7 @@ header.sticky {
     background-color: var(--week-white);
     color: var(--dark-black);
 }
-`
+
 .rightcontp hr {
     border: 1px dashed #555;
 }
@@ -4294,6 +4320,7 @@ header.sticky {
 
 .bctitle {
     background: linear-gradient(to right, #8750f7 0%, #dddddd 100%);
+        background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -4744,7 +4771,7 @@ header.sticky {
     }
 }
 
-*/ .leftmainproinfo h1:hover {
+.leftmainproinfo h1:hover {
     transform: translateY(-2px);
     text-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
