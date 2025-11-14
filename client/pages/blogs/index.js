@@ -101,22 +101,26 @@ export default function blogs() {
                                         modules={[FreeMode]}
                                     >
                                         {loading ? <Spinner /> : <>
-                                            {sliderpubData.slice(0, 6).map((blog) => {
-                                                return <SwiperSlide key={blog._id}>
-                                                    <div className="fpost" key={blog._id}>
+                                            {sliderpubData.slice(0, 6).map((blog) => (
+                                                <SwiperSlide key={blog._id}>
+                                                    <div className="fpost">
                                                         <Link href={`/blogs/${blog.slug}`}>
                                                             <img src={blog.images[0].url || "/img/noimage.png"} alt={blog.title} />
                                                         </Link>
+
                                                         <div className='fpostinfo'>
                                                             <div className="tegs flex">
-                                                                {blog.blogcategory.map((cat) => {
-                                                                    return <Link href={`/blogs/category/${cat}`} className='ai'>
-                                                                        <span></span>{cat}</Link>
-                                                                })}
+                                                                {blog.blogcategory.map((cat) => (
+                                                                    <Link key={cat} href={`/blogs/category/${cat}`} className='ai'>
+                                                                        <span></span>{cat}
+                                                                    </Link>
+                                                                ))}
                                                             </div>
+
                                                             <h2>
                                                                 <Link href={`/blogs/${blog.slug}`}>{blog.title}</Link>
                                                             </h2>
+
                                                             <div className='fpostby flex'>
                                                                 <img src="/img/samrat.jpg" alt="Author-img" />
                                                                 <p>By Soft coding</p>
@@ -124,7 +128,8 @@ export default function blogs() {
                                                         </div>
                                                     </div>
                                                 </SwiperSlide>
-                                            })}
+                                            ))}
+
                                         </>}
                                     </Swiper>
                                 </div>
@@ -189,26 +194,30 @@ export default function blogs() {
                     </div>
                     <div className="latestposts">
                         {loading ? <Spinner /> : <>
-                            {publishedData.map((blog) => {
-                                return <div key={blog._id} className="lpost">
-                                    <div className="lpostimg">
-                                        <Link href={`/blogs/${blog.slug}`}>
-                                            <img src={blog.images[0].url || "/img/noimage.png"} alt={blog.title} />
-                                        </Link>
-                                        <div className="tegs">
-                                            {blog.blogcategory.map((cat) => {
-                                                return <Link href={`/blogs/category/${cat}`} className='ai'>
-                                                    <span></span>{cat}</Link>
-                                            })}
-                                        </div>
-                                    </div>
-                                    <div className="lpostinfo">
-                                        <h3><Link href={`/blogs/${blog.slug}`}>{blog.title}</Link></h3>
-                                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nostrum, deleniti quas. Maiores illum architecto.</p>
-                                        <h4 className='flex'><img src="/img/samrat.jpg" alt="Author" />by SoftCoding</h4>
-                                    </div>
-                                </div>
-                            })}
+                            {publishedData.map((blog) => (
+  <div key={blog._id} className="lpost">
+    <div className="lpostimg">
+      <Link href={`/blogs/${blog.slug}`}>
+        <img src={blog.images[0].url || "/img/noimage.png"} alt={blog.title} />
+      </Link>
+
+      <div className="tegs">
+        {blog.blogcategory.map((cat) => (
+          <Link key={cat} href={`/blogs/category/${cat}`} className='ai'>
+            <span></span>{cat}
+          </Link>
+        ))}
+      </div>
+    </div>
+
+    <div className="lpostinfo">
+      <h3><Link href={`/blogs/${blog.slug}`}>{blog.title}</Link></h3>
+      <p>Lorem ipsum...</p>
+      <h4 className='flex'><img src="/img/samrat.jpg" alt="Author" />by SoftCoding</h4>
+    </div>
+  </div>
+))}
+
                         </>}
                     </div>
                 </div>

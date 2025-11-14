@@ -1,8 +1,7 @@
-import axios from 'axios';
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
+import { api } from "@/utils/api";
 
-
-function useFetchData(apiEndpoint) {
+function useFetchData(path) {
   const [alldata, setAllData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [initialLoad, setInitialLoad] = useState(true);
@@ -13,24 +12,26 @@ function useFetchData(apiEndpoint) {
       setLoading(false);
       return;
     }
+
+    if (!path) return;
+
     setLoading(true);
 
     const fetchAllData = async () => {
       try {
-        const res = await axios.get(apiEndpoint);
-        const alldata = res.data;
-        setAllData(alldata);
-        setLoading(false);
+        const res = await api.get(path);
+        const data = await res.json();
+        setAllData(data);
       } catch (error) {
         console.error("Error fetching data:", error);
+      } finally {
         setLoading(false);
       }
-    }
-    // fetch blog data only if category exists
-    if (apiEndpoint) {
-      fetchAllData();
-    }
-  }, [initialLoad, apiEndpoint]);
+    };
+
+    fetchAllData();
+  }, [initialLoad, path]);
+
   return { alldata, loading };
 }
 
