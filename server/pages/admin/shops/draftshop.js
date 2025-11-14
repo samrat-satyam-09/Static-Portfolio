@@ -1,6 +1,7 @@
 import Dataloading from "@/components/Dataloading";
 import useFetchData from "@/hooks/useFetchData";
-import { Delete, EditSquare } from "@mui/icons-material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -133,14 +134,14 @@ export default function draftshop() {
                                                         {/* Edit Product */}
                                                         <Link href={`/admin/shops/edit/${blog._id}`}>
                                                             <button title="Edit Product">
-                                                                <EditSquare />
+                                                                <EditIcon />
                                                             </button>
                                                         </Link>
 
                                                         {/* Delete Product */}
                                                         <Link href={`/admin/shops/delete/${blog._id}`}>
                                                             <button title="Delete Product">
-                                                                <Delete />
+                                                                <DeleteIcon />
                                                             </button>
                                                         </Link>
                                                     </div>

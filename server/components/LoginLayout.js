@@ -1,4 +1,5 @@
 "use client";
+
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
@@ -10,19 +11,23 @@ export default function LoginLayout({ children }) {
 
   useEffect(() => {
     if (status === "unauthenticated") {
-      router.push("/admin/auth/signin");
+      router.replace("/admin/auth/signin"); // FIX: replace prevents back button loop
     }
-  }, [status, router]);
+  }, [status]);
 
   if (status === "loading") {
     return (
       <div className="full-h flex flex-center">
-        <div className="loading-bar"><Dataloading/></div>
+        <div className="loading-bar">
+          <Dataloading />
+        </div>
       </div>
     );
   }
 
-  if (!session) return null;
+  if (!session) {
+    return null; // No flicker
+  }
 
   return <>{children}</>;
 }

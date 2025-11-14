@@ -1,4 +1,5 @@
 "use client";
+
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
@@ -10,9 +11,9 @@ export default function ProtectedRoute({ children }) {
 
   useEffect(() => {
     if (status === "unauthenticated") {
-      router.replace("/admin/auth/signin");
+      router.replace("/admin/auth/signin"); // smooth redirect
     }
-  }, [status, router]);
+  }, [status]); // FIXED: router removed to avoid hydration loop
 
   if (status === "loading") {
     return (
@@ -22,6 +23,7 @@ export default function ProtectedRoute({ children }) {
     );
   }
 
-  if (!session) return null; // stop rendering before redirect
-  return children;
+  if (!session) return null; // prevent rendering before redirect
+
+  return <>{children}</>;
 }
