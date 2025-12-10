@@ -16,6 +16,7 @@
     "@mui/icons-material": "^5.15.15",
     "@mui/material": "^5.15.15",
     "@types/faker": "5.5.9",
+    "@vercel/analytics": "^1.6.1",
     "aos": "^2.3.4",
     "axios": "^1.7.2",
     "bcryptjs": "^3.0.2",

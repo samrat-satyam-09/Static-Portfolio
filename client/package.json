@@ -2,7 +2,7 @@
   "name": "client",
   "version": "0.1.0",
   "private": true,
-    "license": "UNLICENSED",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -14,6 +14,7 @@
     "@emotion/styled": "11.11.0",
     "@mui/icons-material": "5.15.15",
     "@mui/material": "5.15.15",
+    "@vercel/analytics": "^1.6.1",
     "aos": "^2.3.4",
     "axios": "^1.7.2",
     "cookie-parser": "^1.4.6",
