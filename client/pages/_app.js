@@ -8,6 +8,7 @@ import 'aos/dist/aos.css'
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import NextNProgress from 'nextjs-progressbar';
+import { Analytics } from "@vercel/analytics/next";
 
 
 export default function App({ Component, pageProps }) {
@@ -73,6 +74,7 @@ export default function App({ Component, pageProps }) {
       )}
       {!hideLayout && <Footer />}
     </ThemeProvider>
+    <Analytics />
   </>
 }
 

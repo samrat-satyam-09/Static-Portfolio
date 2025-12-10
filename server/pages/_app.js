@@ -8,6 +8,7 @@ import Dataloading from "@/components/Dataloading";
 import { SessionProvider } from "next-auth/react";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { Analytics } from "@vercel/analytics/next";
 
 const protectedRoutes = [
   "/admin",
@@ -90,6 +91,7 @@ export default function App({ Component, pageProps: { session, ...pageProps } })
                 />
               </div>
             </main>
+            <Analytics />
           </>
         )}
       </ThemeProvider>
